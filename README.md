@@ -395,3 +395,9 @@ Cloudflare Cron **只认 UTC**，换算为 **北京时间 = UTC + 8**。`wrangle
 - **在线演示（GitHub Pages，纯前端模拟）：https://king78big.github.io/workbuddy-checkin-live/**
 - 当前版本：v3.0.1（`package.json` 的 `version` 与页面 `BUILD` 常量）
 - 历史版本：v2.0.0（https://github.com/king78big/workbuddy-checkin-live/releases/tag/v2.0.0）
+
+---
+
+## 部署记录
+
+- 2026-12-14：部署到 Cloudflare Workers（workbuddy-checkin），地址 https://workbuddy-checkin.neumentl.workers.dev，Cron 触发器 `10 0 * * *`（UTC，每日 08:10 北京时间）。
