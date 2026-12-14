@@ -3,8 +3,10 @@ main = "worker.js"
 compatibility_date = "2026-11-20"
 workers_dev = true
 
+
 # worker.js 是打包产物，跳过 wrangler 的二次打包（esbuild），否则引入风险
 no_bundle = true
+
 
 # 唯一 KV 命名空间。代码统一走 env.KV + 前缀（trae: / wb:）隔离数据，
 # 因此只需要这一个绑定（TRAE_KV / WB_KV 是历史遗留，代码已不再引用）。
@@ -14,19 +16,24 @@ no_bundle = true
 # 手动 CLI 部署：先 `wrangler kv namespace create KV`，把返回的 id 填到下面。
 [[kv_namespaces]]
 binding = "KV"
+id = "368601df353243f28a4f3d2e2a1095b5"
+
 
 [vars]
 GH_REF = "main"
-GH_REPO = "king78big/workbuddy-checkin-live"
+GH_REPO = "king78big/workbuddy-daily-actions"
 GH_WORKFLOW = "workbuddy.yml"
 # 逐账号分派时需要自己的真实域名（cron 里的 cron.internal 等伪域名不能真 fetch）
 SELF_ORIGIN = "https://workbuddy-checkin.neumentl.workers.dev"
+
 
 # 自调用必须走 Service Binding：Cloudflare 不允许 Worker 用 fetch 打自己同 zone 的域名
 # （错误 1042 Worker tried to fetch from another Worker on the same zone）
 [[services]]
 binding = "SELF"
-service = "workbuddy-checkin-live"
+service = "workbuddy-checkin"
+
 
 [triggers]
 crons = ["10 0 * * *"]
+
